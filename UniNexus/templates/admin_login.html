@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Admin Authorization – UniNexus{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:440px; margin:2rem auto;">
+  <div class="card-header">
+    <h1 class="card-title">Admin Knowledge Access</h1>
+  </div>
+  <p style="font-size:0.86rem; color:#5b6b7c; margin-bottom:1rem;">
+    Enter the administrator passcode to manage knowledge records in SQLite without altering the original Excel file.
+  </p>
+  {% if error %}
+    <div style="background:#fef2f2; color:#b91c1c; padding:0.65rem 0.85rem; border-radius:9px; font-size:0.84rem; margin-bottom:0.9rem;">
+      {{ error }}
+    </div>
+  {% endif %}
+  <form method="POST" action="{{ url_for('admin_dashboard_page') }}">
+    <div class="form-group">
+      <label for="passcode">Admin Passcode</label>
+      <input type="password" id="passcode" name="passcode" class="form-control" placeholder="Default: admin123" required>
+    </div>
+    <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Admin Panel →</button>
+  </form>
+</div>
+{% endblock %}

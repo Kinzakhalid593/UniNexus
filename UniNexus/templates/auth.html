@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Sign In or Register – UniNexus{% endblock %}
+
+{% block fullpage %}
+<div class="auth-wrapper">
+  <div style="text-align:center; margin-bottom:1.45rem;">
+    <div class="hero-icon-box" style="width:66px; height:66px; margin-bottom:0.9rem;">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="UniNexus" style="width:66px; height:66px;">
+    </div>
+    <h1 style="font-size:2.55rem; font-weight:800; letter-spacing:-0.025em;">
+      Uni<span class="brand-accent">Nexus</span>
+    </h1>
+    <p style="color:#475569; font-size:1.06rem; margin-top:0.25rem;">
+      Multi-Agent Intelligent University Assistance &amp; Advisory Portal
+    </p>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button
+        type="button"
+        id="tabLoginBtn"
+        class="auth-tab {% if active_tab != 'register' %}active{% endif %}"
+        onclick="switchAuthTab('login')"
+      >
+        Sign In
+      </button>
+      <button
+        type="button"
+        id="tabRegisterBtn"
+        class="auth-tab {% if active_tab == 'register' %}active{% endif %}"
+        onclick="switchAuthTab('register')"
+      >
+        Register Here
+      </button>
+    </div>
+
+    {% if error %}
+      <div style="background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; padding:0.7rem 0.9rem; border-radius:10px; font-size:0.85rem; margin-bottom:1rem;">
+        {{ error }}
+      </div>
+    {% endif %}
+
+    <!-- SIGN IN FORM -->
+    <div id="loginFormPane" style="display:{% if active_tab == 'register' %}none{% else %}block{% endif %};">
+      <form id="loginFormEl" method="POST" action="{{ url_for('auth_page') }}" onsubmit="return validateAuthEmail(this)">
+        <input type="hidden" name="action" value="login">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input
+            type="email"
+            id="loginEmail"
+            name="email"
+            class="form-control"
+            placeholder="e.g. name@uninexus.edu"
+            pattern="^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$"
+            title="Please enter a valid email address (e.g. name@uninexus.edu)"
+            required
+          >
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            name="password"
+            class="form-control"
+            placeholder="Enter your password"
+            required
+          >
+        </div>
+        <button type="submit" class="cta-button" style="width:100%; padding:0.85rem; margin-top:0.35rem;">
+          Sign In →
+        </button>
+      </form>
+    </div>
+
+    <!-- REGISTER HERE FORM -->
+    <div id="registerFormPane" style="display:{% if active_tab == 'register' %}block{% else %}none{% endif %};">
+      <form method="POST" action="{{ url_for('auth_page') }}" onsubmit="return validateAuthEmail(this)">
+        <input type="hidden" name="action" value="register">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input
+            type="text"
+            id="regName"
+            name="full_name"
+            class="form-control"
+            placeholder="e.g. Kinza Khalid"
+            required
+          >
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input
+            type="email"
+            id="regEmail"
+            name="email"
+            class="form-control"
+            placeholder="e.g. kinza@uninexus.edu"
+            pattern="^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$"
+            title="Please enter a valid email address (e.g. name@uninexus.edu)"
+            required
+          >
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.7rem;">
+          <div class="form-group">
+            <label for="regDept">Department</label>
+            <select id="regDept" name="department" class="form-control">
+              <option value="Computer Science">Computer Science</option>
+              <option value="Artificial Intelligence">Artificial Intelligence</option>
+              <option value="Software Engineering">Software Engineering</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Cyber Security">Cyber Security</option>
+              <option value="Business Administration">Business Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regRoleSelect">Account Role</label>
+            <select id="regRoleSelect" name="role" class="form-control" onchange="toggleAdminCodeField()">
+              <option value="student">Student</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </div>
+        </div>
+        <div id="adminCodeGroup" class="form-group" style="display:none;">
+          <label for="regAdminCode">Admin Authorization Code</label>
+          <input
+            type="password"
+            id="regAdminCode"
+            name="admin_code"
+            class="form-control"
+            placeholder="Default code: admin123"
+          >
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Create Password</label>
+          <input
+            type="password"
+            id="regPassword"
+            name="password"
+            class="form-control"
+            placeholder="At least 4 characters"
+            required
+          >
+        </div>
+        <button type="submit" class="cta-button" style="width:100%; padding:0.85rem; margin-top:0.35rem;">
+          Create Account →
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
